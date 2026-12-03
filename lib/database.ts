@@ -26,9 +26,11 @@ const connectToDatabase = async () => {
       bufferCommands: true,
     });
     // console.log('Database connection established successfully.');
-  } catch (err: any) {
+  } catch (err: unknown) {
     // console.log('Error: ', 'Connection to database failed');
-    throw new Error('Error: ', err);
+    throw new Error('Failed to connect to the database', {
+      cause: err,
+    });
   }
 };
 

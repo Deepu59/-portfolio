@@ -72,7 +72,7 @@ export function CommandMenu({ ...props }: DialogProps) {
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Links">
             {docsConfig.mainNav
-              .filter((navitem: any) => !navitem.external)
+              .filter((navitem) => !navitem.external)
               .map((navItem) => (
                 <CommandItem
                   key={navItem.href}

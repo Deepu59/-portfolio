@@ -1,51 +1,120 @@
-export const dynamic = 'auto';
-
-import { siteConfig } from '@/config/site';
-import { websiteData } from '@/constants/website-data';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { websiteData } from '@/constants/website-data';
 
-const lastUpdated =
-  process.env.NEXT_PUBLIC_LAST_UPDATED ?? new Date().toISOString().slice(0, 10);
+const footerGroups = [
+  {
+    title: 'Explore',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/about' },
+      { label: 'Projects', href: '/projects' },
+    ],
+  },
+  {
+    title: 'Background',
+    links: [
+      { label: 'Experience', href: '/experience' },
+      { label: 'Education', href: '/education' },
+      { label: 'Skills', href: '/skills-tools' },
+    ],
+  },
+  {
+    title: 'Connect',
+    links: [
+      { label: 'GitHub', href: websiteData.personal.github, external: true },
+      { label: 'LinkedIn', href: websiteData.personal.linkedin, external: true },
+      { label: 'Email', href: `mailto:${websiteData.personal.email}` },
+    ],
+  },
+  {
+    title: 'Resources',
+    links: [
+      { label: 'Get in touch', href: '/contact' },
+      { label: 'Website', href: websiteData.personal.website, external: true },
+      { label: 'Stats', href: '/stats' },
+    ],
+  },
+];
 
-// marking this as async for now
-// maybe we can make this component dynamic with revalidate time in the future
-export async function SiteFooter() {
+export function SiteFooter() {
   const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="py-2 border-t border-border bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <footer className="border-t border-border bg-muted/20">
       <div className="container-wrapper">
-        <div className="container flex flex-col items-center justify-center py-4 space-y-2">
-          <div className="max-w-3xl text-xs leading-relaxed text-center sm:text-sm text-balance text-muted-foreground">
-            <span className="block sm:inline">
-              © {currentYear} {websiteData.personal.name}
-            </span>
-            <span className="hidden sm:inline"> · </span>
-            <span className="block sm:inline">
-              Built with Next.js, Tailwind CSS and shadcn/ui
-            </span>
+        <div className="container space-y-10 px-4 py-10 sm:space-y-14 sm:py-14">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+            <h2 className="text-lg font-medium">Find me elsewhere</h2>
+            <div className="flex gap-3">
+              <Link
+                href={websiteData.personal.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                <Github className="size-5" />
+              </Link>
+              <Link
+                href={websiteData.personal.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                <Linkedin className="size-5" />
+              </Link>
+              <Link
+                href={`mailto:${websiteData.personal.email}`}
+                aria-label="Send email"
+                className="inline-flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              >
+                <Mail className="size-5" />
+              </Link>
+            </div>
           </div>
-          <div className="text-xs text-center sm:text-sm text-muted-foreground">
-            Developed by{' '}
-            <Link
-              href={siteConfig.links.githubProfile}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium transition-colors text-primary hover:text-primary/80"
-            >
+
+          <nav
+            aria-label="Footer navigation"
+            className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4"
+          >
+            {footerGroups.map((group) => (
+              <section key={group.title}>
+                <h3 className="mb-4 font-medium">{group.title}</h3>
+                <ul className="space-y-3 text-sm text-muted-foreground sm:text-base">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        {...('external' in link && link.external
+                          ? { target: '_blank', rel: 'noreferrer' }
+                          : {})}
+                        className="transition-colors hover:text-foreground"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-medium text-foreground">
               {websiteData.personal.name}
-            </Link>{' '}
-            · Source code available on{' '}
-            <Link
-              href={siteConfig.links.github}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium transition-colors text-primary hover:text-primary/80"
-            >
-              GitHub
-            </Link>
-          </div>
-          <div className="text-[11px] text-center text-muted-foreground/80">
-            Last updated {lastUpdated}
+            </span>
+            <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
+              <Link
+                href={`mailto:${websiteData.personal.email}`}
+                className="transition-colors hover:text-foreground"
+              >
+                {websiteData.personal.email}
+              </Link>
+              <span>{websiteData.personal.location}</span>
+              <span>© {currentYear}</span>
+            </div>
           </div>
         </div>
       </div>

@@ -1,4 +1,22 @@
-export const docsConfig = {
+export type DocsNavItem = {
+  title: string;
+  href?: string;
+  external?: boolean;
+  disabled?: boolean;
+  label?: string;
+  items?: DocsNavItem[];
+};
+
+export type DocsConfig = {
+  mainNav: DocsNavItem[];
+  sidebarNav: Array<{
+    title: string;
+    label?: string;
+    items: DocsNavItem[];
+  }>;
+};
+
+export const docsConfig: DocsConfig = {
   mainNav: [
     {
       title: 'Home',

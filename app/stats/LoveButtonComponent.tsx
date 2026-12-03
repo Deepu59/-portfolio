@@ -2,21 +2,17 @@
 
 import { Button } from "@/components/ui/button";
 import { setLoveCountServerAction } from "../actions/getAndSetLoveCountServerAction";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const LoveButtonComponent = () => {
-  const [hasLiked, setHasLiked] = useState(false);
+  const [hasLiked, setHasLiked] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      sessionStorage.getItem("hasLiked") === "true"
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
-
-  useEffect(() => {
-    // Check if user has already liked in this session
-    const liked = sessionStorage.getItem("hasLiked");
-    if (liked === "true") {
-      setHasLiked(true);
-    }
-  }, []);
 
   const handleLike = async () => {
     if (hasLiked || isLoading) return;

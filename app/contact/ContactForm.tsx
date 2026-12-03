@@ -89,16 +89,20 @@ const ContactForm = () => {
   useEffect(() => {
     if (state?.success) {
       toast.success(state.success);
-      setFormData({
-        fullname: '',
-        email: '',
-        message: '',
-        turnstileToken: '',
-      });
-      if (turnstileWidgetIdRef.current && window.turnstile) {
-        window.turnstile.reset(turnstileWidgetIdRef.current);
-      }
+      const resetTimeout = window.setTimeout(() => {
+        setFormData({
+          fullname: '',
+          email: '',
+          message: '',
+          turnstileToken: '',
+        });
+        if (turnstileWidgetIdRef.current && window.turnstile) {
+          window.turnstile.reset(turnstileWidgetIdRef.current);
+        }
+      }, 0);
+      return () => window.clearTimeout(resetTimeout);
     }
+    return undefined;
   }, [state?.success]);
 
   useEffect(() => {
@@ -180,9 +184,15 @@ const ContactForm = () => {
       </div>
 
       <div className="space-y-4">
-        <div className={turnstileSiteKey ? 'space-y-2' : 'hidden'}>
-          <Label className="text-base font-bold text-foreground/70">
-            Verification
+        <div
+          className={
+            turnstileSiteKey
+              ? 'space-y-2 rounded-md border border-input bg-muted/30 p-3'
+              : 'hidden'
+          }
+        >
+          <Label className="text-sm font-medium text-muted-foreground">
+            Cloudflare verification
           </Label>
           <div ref={turnstileContainerRef} className="min-h-16.25" />
           {state?.captchaError && (

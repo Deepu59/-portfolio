@@ -1,13 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { GitHubCalendar } from 'react-github-calendar';
+import { useSyncExternalStore } from 'react';
+import { GitHubCalendar, type Activity } from 'react-github-calendar';
 import { siteConfig } from '@/config/site';
 import { useTheme } from 'next-themes';
 
 const GitHubGraphs = () => {
   const { resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   // Standard GitHub green theme
   const theme = {
@@ -27,11 +31,6 @@ const GitHubGraphs = () => {
     ],
   };
 
-  // Prevent hydration errors by ensuring component only renders after mounting
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   if (!mounted) {
     return null; // Return null on server-side and first render on client-side
   }
@@ -44,7 +43,7 @@ const GitHubGraphs = () => {
   };
 
   // Transform function to filter last 3 months of data
-  const transformThreeMonths = (data: any[]) => {
+  const transformThreeMonths = (data: Activity[]) => {
     const threeMonthsAgo = getThreeMonthsAgo();
     return data.filter((activity) => new Date(activity.date) >= threeMonthsAgo);
   };

@@ -2,6 +2,17 @@
 
 import nodemailer from 'nodemailer';
 
+export type ContactFormState =
+  | {
+      success?: string;
+      error?: string;
+      captchaError?: string;
+      fullnameError?: string;
+      emailError?: string;
+      messageError?: string;
+    }
+  | null;
+
 async function verifyTurnstileToken(turnstileToken: string) {
   const secretKey = process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
 
@@ -51,7 +62,7 @@ async function sendEmail(fullname: string, email: string, message: string) {
     return {
       success: "Message sent successfully, I'll get back to you soon. 🤖",
     };
-  } catch (error: any) {
+  } catch {
     return {
       error:
         'There seems a problem with the email service, please try again later. 🤖',
@@ -60,9 +71,9 @@ async function sendEmail(fullname: string, email: string, message: string) {
 }
 
 export async function sendMessageServerAction(
-  _previousState: any,
+  _previousState: ContactFormState,
   formData: FormData
-) {
+): Promise<Exclude<ContactFormState, null>> {
   // Validate inputs first
   const fullname = (formData.get('fullname') as string)?.trim();
   const email = (formData.get('email') as string)?.trim();
@@ -120,7 +131,7 @@ export async function sendMessageServerAction(
     return {
       error: 'Something went wrong, please try again later. 🤖',
     };
-  } catch (error: any) {
+  } catch {
     return {
       error: 'Something went wrong, please try again later. 🤖',
     };
