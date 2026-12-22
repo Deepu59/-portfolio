@@ -9,6 +9,7 @@ import { ArrowLeftIcon, ExternalLinkIcon } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { Button } from '@/components/ui/button';
 
 const getProject = (slug: string) => projects.find((project) => project.slug === slug);
 
@@ -83,16 +84,25 @@ const ProjectDetails = async ({
           </ul>
         </div>
 
-        {project.links.github && (
+        {(project.repoUrl || project.liveUrl) && (
           <div id="links" className="my-4">
             <h2 className="text-lg font-semibold">Links</h2>
 
             <div className="flex flex-wrap items-center gap-2">
-              <Link href={project.links.github} target="_blank">
-                <Badge variant="default" className="px-4 text-base">
-                  GitHub <ExternalLinkIcon className="w-4 h-4 -mt-2" />
-                </Badge>
-              </Link>
+              {project.repoUrl && (
+                <Button asChild size="sm">
+                  <Link href={project.repoUrl} target="_blank" rel="noreferrer">
+                    GitHub <ExternalLinkIcon className="size-4" />
+                  </Link>
+                </Button>
+              )}
+              {project.liveUrl && (
+                <Button asChild size="sm" variant="outline">
+                  <Link href={project.liveUrl} target="_blank" rel="noreferrer">
+                    Live Demo <ExternalLinkIcon className="size-4" />
+                  </Link>
+                </Button>
+              )}
             </div>
           </div>
         )}
