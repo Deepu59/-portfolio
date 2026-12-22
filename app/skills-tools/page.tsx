@@ -6,18 +6,18 @@ import {
 import Pager from '@/components/pager';
 import { Badge } from '@/components/ui/badge';
 import { groupedSkills } from '@/constants';
-import { websiteData } from '@/constants/website-data';
 
 const SkillsToolsPage = () => {
   return (
     <>
       <PageHeader>
         <PageHeaderHeading>Skills & Tools</PageHeaderHeading>
-        <PageHeaderHeading className="mt-2 text-muted-foreground">
+        <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
           The tools I use to build and ship full-stack projects.
-        </PageHeaderHeading>
-        <PageHeaderDescription>
-          {websiteData.personal.summary}
+        </PageHeaderDescription>
+        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
+          A practical toolkit spanning frontend interfaces, backend services,
+          databases, and the tools I use to develop them.
         </PageHeaderDescription>
       </PageHeader>
 

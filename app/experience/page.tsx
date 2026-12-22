@@ -13,10 +13,10 @@ const ExperiencePage = () => {
     <>
       <PageHeader className="mb-10">
         <PageHeaderHeading>Experience</PageHeaderHeading>
-        <PageHeaderHeading className="mt-2 text-muted-foreground">
+        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
           Where I am learning, teaching, and growing as a developer.
-        </PageHeaderHeading>
-        <PageHeaderDescription>
+        </PageHeaderDescription>
+        <PageHeaderDescription className="max-w-2xl text-muted-foreground">
           Hands-on teaching in robotics, alongside my BCA studies and full-stack
           project work.
         </PageHeaderDescription>
@@ -30,29 +30,15 @@ const ExperiencePage = () => {
           <h3 className="mb-4 text-xl font-semibold tracking-tight">
             Robotics in action
           </h3>
-          <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
-            <figure className="space-y-2">
-              <Image
-                src="/images/robotics-education-demonstration.jpeg"
-                alt="A student demonstrating a model rocket at a robotics event"
-                width={1448}
-                height={1086}
-                className="h-auto w-full rounded-xl border border-border/60"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <figcaption className="text-sm text-muted-foreground">
-                Hands-on robotics demonstration
-              </figcaption>
-            </figure>
-
-            <figure className="space-y-2">
+          <div className="grid grid-cols-1 items-start gap-5">
+            <figure className="max-w-2xl space-y-2">
               <Image
                 src="/images/robotics-student-project.jpeg"
                 alt="Students exploring a small robotics project together"
                 width={1086}
                 height={1448}
-                className="h-auto w-full rounded-xl border border-border/60"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                className="h-auto w-full rounded-xl border border-border/60 shadow-sm"
+                sizes="(max-width: 768px) 100vw, 672px"
               />
               <figcaption className="text-sm text-muted-foreground">
                 Students exploring a robotics project
@@ -71,4 +57,4 @@ const ExperiencePage = () => {
     </>
   );
 };
-export default ExperiencePage;  
+export default ExperiencePage;

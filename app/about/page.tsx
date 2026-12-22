@@ -11,10 +11,10 @@ const AboutPage = () => {
     <>
       <PageHeader className="mb-10">
         <PageHeaderHeading>About Me</PageHeaderHeading>
-        <PageHeaderHeading className="mt-2 text-muted-foreground">
+        <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
           Full-stack development, robotics, and teaching.
-        </PageHeaderHeading>
-        <PageHeaderDescription>
+        </PageHeaderDescription>
+        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
           I am {websiteData.personal.name}, a {websiteData.personal.headline} based in{' '}
           {websiteData.personal.location}. I enjoy turning real problems into clear,
           reliable software and learning by building complete applications.
@@ -22,7 +22,6 @@ const AboutPage = () => {
       </PageHeader>
 
       <div className="max-w-3xl space-y-5 text-base leading-7 text-muted-foreground">
-        <p>{websiteData.personal.summary}</p>
         <p>
           My current focus is React and Java Spring Boot. I have built REST APIs,
           connected them to relational databases, and designed responsive web
