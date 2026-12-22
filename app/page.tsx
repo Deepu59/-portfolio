@@ -16,26 +16,26 @@ import Link from 'next/link';
 const IntroductionPage = () => {
   return (
     <>
-      <section className="grid gap-7 md:grid-cols-[minmax(160px,220px)_minmax(0,1fr)] md:items-center md:gap-10 lg:gap-14">
+      <section className="grid gap-8 sm:grid-cols-[176px_minmax(0,1fr)] sm:items-center sm:gap-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-14">
         <Image
           src="/dipak.jpg"
           alt={websiteData.personal.name}
           width={440}
           height={440}
           priority
-          className="size-36 rounded-full border-4 border-background object-cover shadow-lg ring-1 ring-border sm:size-44 md:size-52"
+          className="size-40 rounded-2xl border-4 border-background object-cover shadow-lg ring-1 ring-border sm:size-44 md:size-48 lg:size-52"
         />
         <div className="min-w-0">
-          <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+          <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-primary/15 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
             <span className="size-1.5 rounded-full bg-primary" />
             Open to internships
           </span>
           <PageHeader>
-            <PageHeaderHeading className="text-4xl sm:text-5xl">{websiteData.personal.name}</PageHeaderHeading>
-            <p className="mt-1 text-xl font-semibold tracking-tight text-muted-foreground sm:text-2xl">
+            <PageHeaderHeading className="text-3xl sm:text-4xl lg:text-5xl">{websiteData.personal.name}</PageHeaderHeading>
+            <p className="mt-2 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
               {websiteData.personal.headline}
             </p>
-            <PageHeaderDescription className="mt-3 max-w-2xl text-muted-foreground">
+            <PageHeaderDescription className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
               {websiteData.personal.summary}
             </PageHeaderDescription>
           </PageHeader>

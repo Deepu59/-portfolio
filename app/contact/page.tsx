@@ -16,9 +16,9 @@ const ContactPage = () => {
       <PageHeader>
         <PageHeaderHeading>Contact</PageHeaderHeading>
         <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
-          Open to internships and collaboration. Say hello!
+          Open to internships and project collaboration.
         </PageHeaderDescription>
-        <div className="grid gap-3 mt-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Button
             asChild
             variant="outline"

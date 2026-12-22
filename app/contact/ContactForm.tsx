@@ -127,7 +127,7 @@ const ContactForm = () => {
             type="text"
             // required
             id="name"
-            placeholder="Your name, your fame"
+            placeholder="Your name"
             className="px-2 py-6"
             name="fullname"
             value={formData.fullname}
@@ -144,10 +144,10 @@ const ContactForm = () => {
         {labelWithRequiredStar({ label: 'Email' })}
         <div className="flex flex-col space-y-1">
           <Input
-            type="text" // yes text
+            type="email"
             // required
             id="email"
-            placeholder="Where can I reach you back?"
+            placeholder="you@example.com"
             className="px-2 py-6"
             name="email"
             value={formData.email}
@@ -155,9 +155,6 @@ const ContactForm = () => {
               setFormData({ ...formData, email: e.target.value })
             }
           />
-          <span className="text-sm text-muted-foreground">
-            Temporary emails are also accepted, unless you wish to hear back 😉
-          </span>
           {state?.emailError && (
             <span className="text-sm text-red-500">{state.emailError}</span>
           )}
@@ -169,7 +166,7 @@ const ContactForm = () => {
           <Textarea
             // required
             id="message"
-            placeholder="Your words, my inbox."
+            placeholder="How can I help?"
             className="px-2 py-4"
             name="message"
             value={formData.message}

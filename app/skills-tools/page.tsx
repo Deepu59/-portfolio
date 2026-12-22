@@ -13,7 +13,7 @@ const SkillsToolsPage = () => {
       <PageHeader>
         <PageHeaderHeading>Skills & Tools</PageHeaderHeading>
         <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
-          The tools I use to build and ship full-stack projects.
+          A practical toolkit for full-stack development.
         </PageHeaderDescription>
         <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
           A practical toolkit spanning frontend interfaces, backend services,

@@ -13,12 +13,8 @@ const ExperiencePage = () => {
     <>
       <PageHeader className="mb-10">
         <PageHeaderHeading>Experience</PageHeaderHeading>
-        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
-          Where I am learning, teaching, and growing as a developer.
-        </PageHeaderDescription>
-        <PageHeaderDescription className="max-w-2xl text-muted-foreground">
-          Hands-on teaching in robotics, alongside my BCA studies and full-stack
-          project work.
+        <PageHeaderDescription className="mt-2 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+          Teaching robotics while developing software through hands-on projects.
         </PageHeaderDescription>
       </PageHeader>
 

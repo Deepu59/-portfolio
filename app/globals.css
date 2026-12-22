@@ -218,8 +218,8 @@ h6 {
 }
 
 p {
-  @apply leading-[1.65rem] [&:not(:first-child)]:mt-6;
-  text-align: justify;
+  @apply leading-[1.65rem];
+  text-align: left;
 }
 
 h1,

@@ -23,13 +23,13 @@ const StatCard = ({
   className?: string;
 }) => (
   <div
-    className={`card border border-border/40 rounded-xl p-4 w-full h-full transition-transform duration-200 hover:scale-105 ${className}`}
+    className={`card h-full w-full rounded-xl border border-border/60 p-5 transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-sm ${className}`}
   >
     <div className="card-content">
-      <h3 className="text-lg font-semibold tracking-tight card-title text-muted-foreground">
+      <h3 className="card-title text-sm font-medium text-muted-foreground">
         {title}
       </h3>
-      <span className="text-5xl font-bold leading-tight tracking-tight card-value">
+      <span className="card-value text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
         {value}
       </span>
     </div>
@@ -78,9 +78,9 @@ const Stats = async () => {
     <>
       {/* About this portfolio */}
       <PageHeader>
-        <PageHeaderHeading>About this portfolio</PageHeaderHeading>
-        <PageHeaderDescription>
-          Insights and metrics about this portfolio website
+        <PageHeaderHeading>Portfolio Stats</PageHeaderHeading>
+        <PageHeaderDescription className="mt-2 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+          Views, appreciation, and GitHub profile metrics.
         </PageHeaderDescription>
       </PageHeader>
 
@@ -171,12 +171,12 @@ const Stats = async () => {
       </div>
 
       {/* About GitHub Stats */}
-      <PageHeader className="mt-8 mb-4">
-        <PageHeaderHeading>GitHub Stats</PageHeaderHeading>
-        <PageHeaderDescription>
-          Insights and metrics about my GitHub profile
-        </PageHeaderDescription>
-      </PageHeader>
+      <section className="mb-4 mt-10">
+        <h2 className="mb-2 text-2xl font-semibold tracking-tight">GitHub Stats</h2>
+        <p className="text-base text-muted-foreground">
+          Profile activity and repository information.
+        </p>
+      </section>
 
       {/* GitHub Graphs */}
       <div className="flex items-center justify-center w-full p-4 mb-8 border border-border/40 rounded-xl">
