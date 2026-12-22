@@ -1,7 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Github } from 'lucide-react';
-import { PageHeader, PageHeaderHeading } from '@/components/page-header';
+import {
+  PageHeader,
+  PageHeaderDescription,
+  PageHeaderHeading,
+} from '@/components/page-header';
 import Pager from '@/components/pager';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,16 +24,16 @@ export default function ProjectsPage() {
     <>
       <PageHeader className="mb-10">
         <PageHeaderHeading>Projects</PageHeaderHeading>
-        <p className="mt-2 text-2xl font-bold leading-tight tracking-tighter text-muted-foreground sm:text-3xl md:text-4xl md:leading-[1.1]">
+        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
           Things I have built while learning full-stack development.
-        </p>
+        </PageHeaderDescription>
       </PageHeader>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <Card
             key={project.slug}
-            className="overflow-hidden transition-[transform,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/40 motion-safe:hover:shadow-lg motion-reduce:transition-none"
+            className="group overflow-hidden border-border/70 bg-card/80 shadow-sm transition-[transform,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/40 motion-safe:hover:shadow-lg motion-reduce:transition-none"
           >
             {project.image && (
               <div className="relative aspect-video w-full overflow-hidden bg-muted">
@@ -38,13 +42,17 @@ export default function ProjectsPage() {
                   alt={`${project.title} screenshot`}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
                 />
               </div>
             )}
             <CardHeader>
-              <CardTitle className="text-lg">{project.title}</CardTitle>
-              <CardDescription className="line-clamp-2 min-h-10">
+              <div className="mb-1 flex flex-wrap items-center gap-2">
+                <Badge variant="secondary">{project.category}</Badge>
+                <span className="text-xs text-muted-foreground">{project.status}</span>
+              </div>
+              <CardTitle className="text-xl leading-snug">{project.title}</CardTitle>
+              <CardDescription className="line-clamp-2 min-h-10 text-sm leading-relaxed">
                 {project.overview}
               </CardDescription>
             </CardHeader>

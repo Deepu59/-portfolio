@@ -13,7 +13,7 @@ import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const IntroductionPage = async () => {
+const IntroductionPage = () => {
   return (
     <>
       <PageHeader>
@@ -23,17 +23,17 @@ const IntroductionPage = async () => {
           width={160}
           height={160}
           priority
-          className="mb-4 size-32 rounded-full border-4 border-primary/20 object-cover shadow-md sm:size-40"
+          className="mb-4 size-32 rounded-full border-4 border-background object-cover shadow-lg ring-1 ring-border sm:size-40"
         />
         <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
           <span className="size-1.5 rounded-full bg-primary" />
           Open to internships
         </span>
-        <PageHeaderHeading>{websiteData.personal.name}</PageHeaderHeading>
-        <p className="mt-2 text-2xl font-bold leading-tight tracking-tighter text-muted-foreground sm:text-3xl md:text-4xl md:leading-[1.1]">
+        <PageHeaderHeading className="text-4xl sm:text-5xl">{websiteData.personal.name}</PageHeaderHeading>
+        <p className="mt-1 text-xl font-semibold tracking-tight text-muted-foreground sm:text-2xl md:text-3xl">
           {websiteData.personal.headline}
         </p>
-        <PageHeaderDescription>
+        <PageHeaderDescription className="mt-3 max-w-2xl text-muted-foreground">
           {websiteData.personal.summary}
         </PageHeaderDescription>
         <PageActions>

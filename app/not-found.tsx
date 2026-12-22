@@ -11,9 +11,9 @@ import {
 export default function NotFound() {
   return (
     <PageHeader>
-      <p className="text-sm font-semibold uppercase tracking-widest text-primary">404 error</p>
-      <PageHeaderHeading>Page not found</PageHeaderHeading>
-      <PageHeaderDescription>
+      <p className="mt-0 text-sm font-semibold uppercase tracking-widest text-primary">404 error</p>
+      <PageHeaderHeading className="text-4xl sm:text-5xl">Page not found</PageHeaderHeading>
+      <PageHeaderDescription className="mt-2 max-w-xl text-muted-foreground">
         Sorry, we couldn&apos;t find the page you&apos;re looking for. It may have
         moved or the address may be incorrect.
       </PageHeaderDescription>
