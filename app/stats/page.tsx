@@ -23,13 +23,13 @@ const StatCard = ({
   className?: string;
 }) => (
   <div
-    className={`card h-full w-full rounded-xl border border-border/60 p-5 transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-sm ${className}`}
+    className={`card h-full w-full rounded-xl border border-border/60 p-4 transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-sm sm:p-5 ${className}`}
   >
-    <div className="card-content">
+    <div className="card-content flex min-h-20 flex-col justify-between gap-2">
       <h3 className="card-title text-sm font-medium text-muted-foreground">
         {title}
       </h3>
-      <span className="card-value text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+      <span className="card-value text-3xl font-bold leading-none tracking-tight sm:text-4xl">
         {value}
       </span>
     </div>
@@ -78,18 +78,18 @@ const Stats = async () => {
     <>
       {/* About this portfolio */}
       <PageHeader>
-        <PageHeaderHeading>Portfolio Stats</PageHeaderHeading>
-        <PageHeaderDescription className="mt-2 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+        <PageHeaderHeading className="text-3xl sm:text-4xl">Portfolio Stats</PageHeaderHeading>
+        <PageHeaderDescription className="mt-2 max-w-2xl text-base leading-7 text-muted-foreground sm:text-xl">
           Views, appreciation, and GitHub profile metrics.
         </PageHeaderDescription>
       </PageHeader>
 
-      <div className="grid grid-cols-1 gap-6 mt-8 md:grid-cols-2">
-        <div className="relative flex flex-col p-8 overflow-hidden transition-all duration-300 border shadow-sm group bg-card/50 backdrop-blur-sm text-card-foreground rounded-xl border-border/40 hover:border-border/80 hover:shadow-md">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">
+        <div className="group relative flex min-h-52 flex-col overflow-hidden rounded-xl border border-border/60 bg-card/50 p-5 shadow-sm backdrop-blur-sm text-card-foreground transition-all duration-300 sm:p-8">
           <div className="absolute inset-0 transition-opacity duration-500 opacity-0 bg-linear-to-br from-primary/5 to-transparent group-hover:opacity-100"></div>
 
           <div className="relative z-10 space-y-2">
-            <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <h3 className="flex items-center gap-2 text-base font-semibold tracking-tight sm:text-xl">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -105,16 +105,16 @@ const Stats = async () => {
                 <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
-              &nbsp;Total Views
+              <span>Total Views</span>
             </h3>
             <div className="h-px w-full bg-muted/60"></div>
           </div>
 
           <div className="relative z-10 flex flex-col items-center justify-center flex-1 py-6">
             {views.success === true ? (
-              <p className="text-5xl font-bold text-primary">{views.message}</p>
+              <p className="text-4xl font-bold text-primary sm:text-5xl">{views.message}</p>
             ) : (
-              <p className="text-xl font-bold text-destructive">
+              <p className="text-base font-medium text-muted-foreground sm:text-lg">
                 Failed to fetch views
               </p>
             )}
@@ -126,11 +126,11 @@ const Stats = async () => {
           </div>
         </div>
 
-        <div className="relative flex flex-col p-8 overflow-hidden transition-all duration-300 border shadow-sm group bg-card/50 backdrop-blur-sm text-card-foreground rounded-xl border-border/40 hover:border-border/80 hover:shadow-md">
+        <div className="group relative flex min-h-52 flex-col overflow-hidden rounded-xl border border-border/60 bg-card/50 p-5 shadow-sm backdrop-blur-sm text-card-foreground transition-all duration-300 sm:p-8">
           <div className="absolute inset-0 transition-opacity duration-500 opacity-0 bg-linear-to-br from-rose-500/5 to-transparent group-hover:opacity-100"></div>
 
           <div className="relative z-10 space-y-2">
-            <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <h3 className="flex items-center gap-2 text-base font-semibold tracking-tight sm:text-xl">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="20"
@@ -145,7 +145,7 @@ const Stats = async () => {
               >
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
               </svg>
-              &nbsp;Appreciation Count
+              <span>Appreciation Count</span>
             </h3>
             <div className="h-px w-full bg-muted/60"></div>
           </div>
@@ -154,7 +154,7 @@ const Stats = async () => {
             {loveCount.success === true ? (
               <>
                 <p
-                  className="py-6 text-5xl font-bold text-rose-500"
+                  className="py-4 text-4xl font-bold text-rose-500 sm:py-6 sm:text-5xl"
                   id="love-count"
                 >
                   {loveCount.count}
@@ -162,7 +162,7 @@ const Stats = async () => {
                 <LoveButtonComponent />
               </>
             ) : (
-              <p className="text-xl font-bold text-destructive">
+              <p className="text-base font-medium text-muted-foreground sm:text-lg">
                 Failed to fetch appreciation count
               </p>
             )}
@@ -179,7 +179,7 @@ const Stats = async () => {
       </section>
 
       {/* GitHub Graphs */}
-      <div className="flex items-center justify-center w-full p-4 mb-8 border border-border/40 rounded-xl">
+      <div className="mb-8 flex w-full items-center justify-center overflow-hidden rounded-xl border border-border/60 p-3 sm:p-4">
         <GitHubGraphs />
       </div>
 
