@@ -1,4 +1,8 @@
-import { PageHeader, PageHeaderHeading } from '@/components/page-header';
+import {
+  PageHeader,
+  PageHeaderDescription,
+  PageHeaderHeading,
+} from '@/components/page-header';
 import Pager from '@/components/pager';
 import { Button } from '@/components/ui/button';
 import { websiteData } from '@/constants/website-data';
@@ -6,15 +10,15 @@ import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
 import ContactForm from './ContactForm';
 
-const ContactPage = async () => {
+const ContactPage = () => {
   return (
     <>
       <PageHeader>
         <PageHeaderHeading>Contact</PageHeaderHeading>
-        <PageHeaderHeading className="mt-2 text-muted-foreground">
-          Open to internships and collaboration. Say hello!
-        </PageHeaderHeading>
-        <div className="grid gap-3 mt-6 sm:grid-cols-2 xl:grid-cols-4">
+        <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
+          Open to internships and project collaboration.
+        </PageHeaderDescription>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Button
             asChild
             variant="outline"

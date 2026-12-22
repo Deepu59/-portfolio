@@ -24,8 +24,8 @@ export default function ProjectsPage() {
     <>
       <PageHeader className="mb-10">
         <PageHeaderHeading>Projects</PageHeaderHeading>
-        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
-          Things I have built while learning full-stack development.
+        <PageHeaderDescription className="mt-2 max-w-2xl text-lg text-muted-foreground sm:text-xl">
+          Full-stack projects and learning builds with practical features.
         </PageHeaderDescription>
       </PageHeader>
 

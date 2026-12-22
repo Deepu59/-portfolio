@@ -111,7 +111,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                             <SideNav config={docsConfig} />
                           </div>
                         </aside>
-                        <div className="flex flex-col flex-1 py-6 pr-4 lg:py-8">
+                        <div className="flex flex-col flex-1 py-6 pb-12 lg:py-8 lg:pb-14">
                           {children}
                         </div>
                       </div>
