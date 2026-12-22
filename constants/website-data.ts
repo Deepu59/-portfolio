@@ -9,7 +9,7 @@ export const websiteData = {
     linkedin: 'https://linkedin.com/in/dipak-chaudhari-48119140a',
     headline: 'Junior Full-Stack Developer',
     summary:
-      'Junior Full-Stack Developer who enjoys turning everyday problems into clean, working software. I build complete web applications with React on the frontend and Java Spring Boot on the backend, backed by a solid grounding in data structures. Currently a BCA student and Education Officer in robotics, I love explaining ideas simply and I am looking for an internship where I can learn from a real team and ship real features.',
+      'I enjoy turning everyday problems into clean, working software. I build web applications with React and Java Spring Boot, and I am a BCA student and robotics Education Officer seeking an internship to learn and ship real features.',
   },
   experience: [
     {

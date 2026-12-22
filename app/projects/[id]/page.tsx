@@ -7,10 +7,26 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeftIcon, ExternalLinkIcon } from 'lucide-react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Metadata } from 'next';
 
-const getProject = async (slug: string) => {
-  return projects.find((project) => project.slug === slug);
-};
+const getProject = (slug: string) => projects.find((project) => project.slug === slug);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const project = getProject(id);
+
+  if (!project) notFound();
+
+  return {
+    title: `${project.title} | Projects`,
+    description: project.overview,
+  };
+}
 
 const ProjectDetails = async ({
   params,
@@ -18,24 +34,8 @@ const ProjectDetails = async ({
   params: Promise<{ id: string }>;
 }) => {
   const { id } = await params;
-  const project = await getProject(id);
-
-  // await new Promise((resolve) => setTimeout(resolve, 1000));
-
-  if (!project) {
-    return (
-      <>
-        <h2 className="text-destructive">Project not found</h2>
-        <Link
-          href="/projects"
-          className="text-muted-foreground flex items-center gap-2"
-        >
-          <ArrowLeftIcon className="w-4 h-4" />
-          Back to projects
-        </Link>
-      </>
-    );
-  }
+  const project = getProject(id);
+  if (!project) notFound();
 
   return (
     <div>

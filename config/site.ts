@@ -3,7 +3,8 @@ import { websiteData } from '@/constants/website-data';
 export const siteConfig = {
   name: websiteData.personal.name,
   url: websiteData.personal.website,
-  description: websiteData.personal.summary,
+  description:
+    'Dipak Chaudhari is a BCA student and junior full-stack developer building web applications with React and Java Spring Boot. Explore projects, skills, and experience.',
   keywords: [
     websiteData.personal.name,
     websiteData.personal.headline,

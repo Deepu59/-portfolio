@@ -30,9 +30,9 @@ const IntroductionPage = async () => {
           Open to internships
         </span>
         <PageHeaderHeading>{websiteData.personal.name}</PageHeaderHeading>
-        <PageHeaderHeading className="mt-2 text-muted-foreground">
+        <p className="mt-2 text-2xl font-bold leading-tight tracking-tighter text-muted-foreground sm:text-3xl md:text-4xl md:leading-[1.1]">
           {websiteData.personal.headline}
-        </PageHeaderHeading>
+        </p>
         <PageHeaderDescription>
           {websiteData.personal.summary}
         </PageHeaderDescription>
