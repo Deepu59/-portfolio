@@ -62,16 +62,23 @@ const ProjectDetails = async ({
       </PageHeader>
 
       {project.image && (
-        <div className="relative aspect-video overflow-hidden rounded-xl border bg-muted shadow-sm">
-          <Image
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 70vw"
-            className="object-cover"
-            priority
-          />
-        </div>
+        <figure className="space-y-2">
+          <div className="relative aspect-video overflow-hidden rounded-xl border bg-muted shadow-sm">
+            <Image
+              src={project.image}
+              alt={`${project.title} design render`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 70vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+          {project.imageCaption && (
+            <figcaption className="text-sm text-muted-foreground">
+              {project.imageCaption}
+            </figcaption>
+          )}
+        </figure>
       )}
 
       <div id="badges" className="space-y-3">
@@ -88,6 +95,19 @@ const ProjectDetails = async ({
           ))}
         </div>
       </div>
+
+      {project.technicalDecisions && (
+        <div className="space-y-3 rounded-xl border border-border/60 bg-card/60 p-5">
+          <h2 className="text-lg font-semibold">Technical decisions</h2>
+          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+            {project.technicalDecisions.map((decision) => (
+              <li key={decision} className="leading-relaxed">
+                {decision}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-8 border-t pt-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div id="features" className="my-4">

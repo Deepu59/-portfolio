@@ -25,7 +25,7 @@ export default function ProjectsPage() {
       <PageHeader className="mb-10">
         <PageHeaderHeading>Projects</PageHeaderHeading>
         <PageHeaderDescription className="mt-2 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-          Full-stack projects and learning builds with practical features.
+          Selected web and IoT projects built around practical problems.
         </PageHeaderDescription>
       </PageHeader>
 
@@ -36,20 +36,30 @@ export default function ProjectsPage() {
             className="group overflow-hidden border-border/70 bg-card/80 shadow-sm transition-[transform,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:border-primary/40 motion-safe:hover:shadow-lg motion-reduce:transition-none"
           >
             {project.image && (
-              <div className="relative aspect-video w-full overflow-hidden bg-muted">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
-                />
-              </div>
+              <figure>
+                <div className="relative aspect-video w-full overflow-hidden bg-muted">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} design render`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+                  />
+                </div>
+                {project.imageCaption && (
+                  <figcaption className="px-6 pt-2 text-xs text-muted-foreground">
+                    {project.imageCaption}
+                  </figcaption>
+                )}
+              </figure>
             )}
             <CardHeader>
               <div className="mb-1 flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">{project.category}</Badge>
                 <span className="text-xs text-muted-foreground">{project.status}</span>
+                {project.badge && (
+                  <Badge variant="outline">{project.badge}</Badge>
+                )}
               </div>
               <CardTitle className="text-xl leading-snug">{project.title}</CardTitle>
               <CardDescription className="line-clamp-2 min-h-10 text-sm leading-relaxed">

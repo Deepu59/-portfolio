@@ -5,21 +5,32 @@ import {
 } from '@/components/page-header';
 import Pager from '@/components/pager';
 import { websiteData } from '@/constants/website-data';
+import Image from 'next/image';
 
 const AboutPage = () => {
   return (
     <>
-      <PageHeader className="mb-10">
-        <PageHeaderHeading>About Me</PageHeaderHeading>
-        <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
-          Building useful software through practice and collaboration.
-        </PageHeaderDescription>
-        <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
-          I am {websiteData.personal.name}, a {websiteData.personal.headline} based in{' '}
-          {websiteData.personal.location}. I enjoy turning practical problems into clear,
-          maintainable applications.
-        </PageHeaderDescription>
-      </PageHeader>
+      <div className="mb-10 grid gap-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:items-start">
+        <Image
+          src="/profile.jpg"
+          alt={websiteData.personal.name}
+          width={320}
+          height={320}
+          priority
+          className="size-40 rounded-2xl border-4 border-background object-cover shadow-lg ring-1 ring-border"
+        />
+        <PageHeader>
+          <PageHeaderHeading>About Me</PageHeaderHeading>
+          <PageHeaderDescription className="mt-2 max-w-2xl text-xl text-muted-foreground sm:text-2xl">
+            Building useful software through practice and collaboration.
+          </PageHeaderDescription>
+          <PageHeaderDescription className="mt-2 max-w-2xl text-muted-foreground">
+            I am {websiteData.personal.name}, a {websiteData.personal.headline} based in{' '}
+            {websiteData.personal.location}. I enjoy turning practical problems into clear,
+            maintainable applications.
+          </PageHeaderDescription>
+        </PageHeader>
+      </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="rounded-2xl border border-border/60 bg-card/60 p-5 sm:p-6">

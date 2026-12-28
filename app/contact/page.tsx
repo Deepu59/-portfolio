@@ -60,6 +60,10 @@ const ContactPage = () => {
         </div>
       </PageHeader>
 
+      <p className="mt-6 text-sm text-muted-foreground">
+        You can also email me at [PROFESSIONAL EMAIL]
+      </p>
+
       <div className="mt-4">
         <ContactForm />
       </div>

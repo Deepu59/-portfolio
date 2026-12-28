@@ -58,13 +58,13 @@ export const docsConfig: DocsConfig = {
           items: [],
         },
         {
-          title: 'Contact',
-          href: '/contact',
+          title: 'Stats',
+          href: '/stats',
           items: [],
         },
         {
-          title: 'Stats',
-          href: '/stats',
+          title: 'Contact',
+          href: '/contact',
           items: [],
         },
       ],

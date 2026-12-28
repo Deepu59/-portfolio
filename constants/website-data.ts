@@ -13,6 +13,17 @@ export const websiteData = {
   },
   experience: [
     {
+      title: 'HackFest 2026',
+      company: 'Team Leader, MediMate',
+      location: 'Banke, Nepal',
+      period: '24-26 December 2026',
+      current: false,
+      responsibilities: [
+        'Led the MediMate team during the HackFest 2026 provincial Sprint Hackathon.',
+      ],
+      technologies: ['Hackathon', 'Team Leadership', 'MediMate'],
+    },
+    {
       title: 'Education Officer',
       company: 'SKYMYST Robotics Division',
       location: 'Nepal',
@@ -28,6 +39,33 @@ export const websiteData = {
   ],
   projects: [
     {
+      name: 'Smart Medicine Reminder Box',
+      category: 'IoT & Embedded System',
+      status: 'Winner, HackFest 2026',
+      badge: 'Winner, HackFest 2026',
+      image: '/projects/medicine-box.png',
+      imageCaption: 'Design render, not a photograph',
+      technologies: [
+        'ESP32',
+        'Blynk IoT',
+        'SIM800L',
+        'DS1307 RTC',
+        'DFPlayer Mini',
+        'OLED',
+        'Android app',
+      ],
+      description: [
+        'A smart pill box reminds patients to take medicine on time and alerts family members when a dose is missed.',
+        'It is designed for patients who need dependable medication schedules and relatives who want to monitor missed doses remotely.',
+        'ESP32-based controls combine scheduling, local alarms, GSM communication, and an Android app through Blynk.',
+      ],
+      technicalDecisions: [
+        'The box keeps its alarms working without internet by using a DS1307 RTC clock chip and storing the medicine list in its own memory.',
+        'Email and SMS alerts notify the family when a dose is missed.',
+        'The Android app sets medicines through Blynk.',
+      ],
+    },
+    {
       name: 'Task Manager App',
       category: 'Full Stack Web Application',
       status: 'Personal Project',
@@ -41,12 +79,9 @@ export const websiteData = {
         'PostgreSQL',
       ],
       description: [
-        'A full-stack planner for organizing tasks by date, tracking focus time, and reviewing monthly progress.',
-        'Monthly calendar view to create, edit, complete, and delete tasks.',
-        'Organizes work by category and priority, with search and light/dark themes.',
-        'Built-in focus timer and monthly summary views.',
-        'React 19 dashboard connected to a Spring Boot REST API with Spring Data JPA.',
-        'H2 database for local development and PostgreSQL for hosted deployment; frontend on Vercel and backend on Render.',
+        'A full-stack planner helps people organize tasks by date, track focus time, and review monthly progress.',
+        'It provides a monthly calendar, task categories and priorities, search, themes, and a built-in focus timer.',
+        'A React 19 interface communicates with a Spring Boot REST API and PostgreSQL, while H2 supports local development.',
       ],
     },
     {
@@ -54,6 +89,7 @@ export const websiteData = {
       category: 'Full Stack Web Application',
       status: 'Personal Project',
       github: 'https://github.com/Deepu59/library-management-system',
+      liveUrl: 'https://pustak-frontend.vercel.app',
       technologies: [
         'React',
         'Vite',
@@ -64,11 +100,9 @@ export const websiteData = {
         'JWT',
       ],
       description: [
-        'A complete library system for browsing books, managing members, and tracking issued and returned books.',
-        'Role-based access for members, staff, and administrators.',
-        'Supports account registration, sign-in, member borrowing history, and due-date alerts.',
-        'React and Vite frontend deployed on Vercel.',
-        'Express REST API deployed on Render with PostgreSQL hosted on Neon.',
+        'Pustak helps members browse books and lets librarians manage members, issues, and returns.',
+        'It supports account registration, role-based access, borrowing history, and due-date alerts.',
+        'React and Vite run on Vercel, while Express, PostgreSQL, and JWT-backed APIs are hosted on Render and Neon.',
       ],
     },
     {
@@ -85,10 +119,9 @@ export const websiteData = {
         'Apache',
       ],
       description: [
-        'A Nepalgunj flower shop with a searchable and filterable product catalog.',
-        'Customer accounts, protected carts, cash-on-delivery checkout, and order history.',
-        'Admin dashboard for order status, product management, photo uploads, and customer messages.',
-        'Built for XAMPP and traditional PHP hosting, with MySQL and a SQLite migration tool.',
+        'The Flower Foundry gives a Nepalgunj flower shop a searchable catalog and a simple online ordering flow.',
+        'Customers can manage carts and order history, while administrators control products, photos, orders, and messages.',
+        'The PHP application uses MySQL on Apache and also includes tools for local XAMPP setup and SQLite-to-MySQL migration.',
       ],
     },
     {
@@ -160,6 +193,7 @@ export const websiteData = {
     databases: ['PostgreSQL', 'H2'],
     tools: ['Git', 'GitHub', 'Maven', 'Vercel', 'Render'],
     fundamentals: ['Data Structures', 'Problem Solving', 'Robotics'],
+    iot: ['IoT and Embedded (ESP32, Arduino)', 'Blynk IoT', 'Android (App Inventor)'],
   },
   education: [
     {
