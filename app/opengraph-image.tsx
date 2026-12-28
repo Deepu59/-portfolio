@@ -16,20 +16,20 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'center',
           padding: '80px',
-          background: '#fbf6f3',
-          color: '#3a2a2e',
+          background: '#f4f9f9',
+          color: '#1d3133',
         }}
       >
-        <div style={{ fontSize: 28, color: '#a8566a', marginBottom: 24 }}>
+        <div style={{ fontSize: 28, color: '#0f7076', marginBottom: 24 }}>
           Portfolio
         </div>
         <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.05 }}>
           {websiteData.personal.name}
         </div>
-        <div style={{ fontSize: 44, color: '#7a6468', marginTop: 20 }}>
+        <div style={{ fontSize: 44, color: '#526a6c', marginTop: 20 }}>
           {websiteData.personal.headline}
         </div>
-        <div style={{ fontSize: 28, color: '#7a6468', marginTop: 48 }}>
+        <div style={{ fontSize: 28, color: '#526a6c', marginTop: 48 }}>
           React · Spring Boot · PostgreSQL
         </div>
       </div>

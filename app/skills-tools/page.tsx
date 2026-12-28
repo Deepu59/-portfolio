@@ -3,7 +3,6 @@ import {
   PageHeaderDescription,
   PageHeaderHeading,
 } from '@/components/page-header';
-import Pager from '@/components/pager';
 
 const skillCategories = [
   {
@@ -54,12 +53,6 @@ const SkillsToolsPage = () => {
         HTML · CSS · Tailwind CSS · PostgreSQL · Git · GitHub · Vercel
       </p>
 
-      <Pager
-        prevHref="/projects"
-        nextHref="/experience"
-        prevTitle="Projects"
-        nextTitle="Experience"
-      />
     </>
   );
 };

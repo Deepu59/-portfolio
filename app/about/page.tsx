@@ -3,7 +3,6 @@ import {
   PageHeaderDescription,
   PageHeaderHeading,
 } from '@/components/page-header';
-import Pager from '@/components/pager';
 import { websiteData } from '@/constants/website-data';
 import Image from 'next/image';
 
@@ -51,12 +50,6 @@ const AboutPage = () => {
         </section>
       </div>
 
-      <Pager
-        prevHref="/"
-        nextHref="/projects"
-        prevTitle="Introduction"
-        nextTitle="Projects"
-      />
     </>
   );
 };

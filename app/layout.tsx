@@ -11,10 +11,7 @@ import { Toaster } from '@/components/ui/sonner';
 
 import { Metadata, Viewport } from 'next';
 import { cn } from '@/lib/utils';
-import { SiteHeader } from '@/components/site-header';
-import { SideNav } from '@/components/side-nav';
-import { SiteFooter } from '@/components/site-footer';
-import { docsConfig } from '@/config/docs';
+import { BackLink } from '@/components/back-link';
 import { PageViewTracker } from '@/components/page-view-tracker';
 
 import { SpeedInsights } from '@vercel/speed-insights/next';
@@ -49,8 +46,11 @@ export const metadata: Metadata = {
     creator: websiteData.personal.github.replace('https://github.com/', '@'),
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
 };
@@ -96,31 +96,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
             enableColorScheme
           >
             <PageViewTracker enabled={Boolean(process.env.MONGODB_URI)} />
-            <div vaul-drawer-wrapper="">
-              <div className="relative flex flex-col min-h-svh bg-background">
-                <div
-                  data-wrapper=""
-                  className="flex flex-col flex-1 border-grid"
-                >
-                  <SiteHeader />
-                  <main className="flex flex-col flex-1">
-                    <div className="container-wrapper">
-                      <div className="container flex-1 items-start md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
-                        <aside className="border-grid fixed top-14 z-30 hidden h-[calc(100vh-3.5rem)] w-full shrink-0 border-r md:sticky md:block">
-                          <div className="h-full py-6 pr-4 overflow-auto no-scrollbar lg:py-8">
-                            <SideNav config={docsConfig} />
-                          </div>
-                        </aside>
-                        <div className="flex flex-col flex-1 py-6 pb-12 lg:py-8 lg:pb-14">
-                          {children}
-                        </div>
-                      </div>
-                    </div>
-                  </main>
-                  <SiteFooter />
-                </div>
+            <main className="mx-auto min-h-svh w-full max-w-6xl px-6 py-12 md:px-12 lg:py-0">
+              <div className="lg:has-[>a]:py-16">
+                <BackLink />
+                {children}
               </div>
-            </div>
+            </main>
           </ThemeProvider>
           <Toaster richColors position="top-center" />
           {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID && (

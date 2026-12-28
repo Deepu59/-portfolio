@@ -67,6 +67,8 @@ export const websiteData = {
     },
     {
       name: 'Task Manager App',
+      image: '/projects/task-manager.png',
+      imageCaption: 'Design illustration, not a screenshot',
       category: 'Full Stack Web Application',
       status: 'Personal Project',
       github: 'https://github.com/Deepu59/Task-Manager-App',
@@ -86,6 +88,8 @@ export const websiteData = {
     },
     {
       name: 'Pustak Library Management System',
+      image: '/projects/pustak-library.png',
+      imageCaption: 'Design illustration, not a screenshot',
       category: 'Full Stack Web Application',
       status: 'Personal Project',
       github: 'https://github.com/Deepu59/library-management-system',
@@ -107,6 +111,8 @@ export const websiteData = {
     },
     {
       name: 'The Flower Foundry',
+      image: '/projects/flower-foundry.png',
+      imageCaption: 'Screenshot of the shop on a phone',
       category: 'E-Commerce Web Application',
       status: 'Personal Project',
       github: 'https://github.com/Deepu59/the-flower-foundry',

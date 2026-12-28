@@ -66,10 +66,10 @@ const ProjectDetails = async ({
           <div className="relative aspect-video overflow-hidden rounded-xl border bg-muted shadow-sm">
             <Image
               src={project.image}
-              alt={`${project.title} design render`}
+              alt={`${project.title} preview`}
               fill
               sizes="(max-width: 1024px) 100vw, 70vw"
-              className="object-cover"
+              className="object-contain"
               priority
             />
           </div>
