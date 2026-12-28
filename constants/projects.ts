@@ -8,11 +8,14 @@ const buildSlug = (value: string) =>
 
 type OptionalProjectMedia = {
   image?: string;
+  badge?: string;
+  imageCaption?: string;
   liveUrl?: string;
   repoUrl?: string;
+  technicalDecisions?: string[];
 };
 
-export const projects = websiteData.projects.map((project) => {
+export const projects = websiteData.projects.slice(0, 4).map((project) => {
   const optional = project as typeof project & OptionalProjectMedia;
   return ({
   title: project.name,
@@ -21,9 +24,12 @@ export const projects = websiteData.projects.map((project) => {
   status: project.status,
   overview: project.description[0],
   image: optional.image,
+  badge: optional.badge,
+  imageCaption: optional.imageCaption,
   liveUrl: optional.liveUrl,
   repoUrl: optional.repoUrl ?? project.github,
   description: project.description,
+  technicalDecisions: optional.technicalDecisions,
   technologies: project.technologies,
   });
 });

@@ -4,8 +4,21 @@ import {
   PageHeaderHeading,
 } from '@/components/page-header';
 import Pager from '@/components/pager';
-import { Badge } from '@/components/ui/badge';
-import { groupedSkills } from '@/constants';
+
+const skillCategories = [
+  {
+    title: 'Web',
+    items: 'React · JavaScript',
+  },
+  {
+    title: 'Backend',
+    items: 'Java · Spring Boot · REST APIs',
+  },
+  {
+    title: 'IoT',
+    items: 'ESP32 · Arduino · Blynk IoT',
+  },
+];
 
 const SkillsToolsPage = () => {
   return (
@@ -21,30 +34,25 @@ const SkillsToolsPage = () => {
         </PageHeaderDescription>
       </PageHeader>
 
-      <div className="my-6 grid gap-4">
-        {groupedSkills.map((group) => (
+      <div className="my-6 grid gap-4 sm:grid-cols-3">
+        {skillCategories.map((category) => (
           <section
-            key={group.group}
+            key={category.title}
             className="rounded-2xl border border-border/60 bg-card/60 p-4 shadow-sm backdrop-blur-sm"
           >
-            <div className="mb-3 flex items-center gap-2">
-              <Badge className="rounded-full border border-border/60 bg-background px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                {group.group}
-              </Badge>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <Badge
-                  key={item.title}
-                  className="inline-flex items-center rounded-full border border-border/60 bg-secondary/10 px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-secondary/20"
-                >
-                  {item.title}
-                </Badge>
-              ))}
-            </div>
+            <h2 className="text-sm font-semibold text-muted-foreground">
+              {category.title}
+            </h2>
+            <p className="mt-2 text-base font-medium text-foreground">
+              {category.items}
+            </p>
           </section>
         ))}
       </div>
+      <p className="text-sm text-muted-foreground">
+        <span className="font-medium text-foreground">Also used:</span>{' '}
+        HTML · CSS · Tailwind CSS · PostgreSQL · Git · GitHub · Vercel
+      </p>
 
       <Pager
         prevHref="/projects"
