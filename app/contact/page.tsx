@@ -3,10 +3,9 @@ import {
   PageHeaderDescription,
   PageHeaderHeading,
 } from '@/components/page-header';
-import Pager from '@/components/pager';
 import { Button } from '@/components/ui/button';
 import { websiteData } from '@/constants/website-data';
-import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { ExternalLink, Mail, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import ContactForm from './ContactForm';
 
@@ -34,16 +33,6 @@ const ContactPage = () => {
             variant="outline"
             className="justify-start h-auto py-4"
           >
-            <Link href={`tel:${websiteData.personal.phone}`}>
-              <Phone className="size-4" />
-              {websiteData.personal.phone}
-            </Link>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            className="justify-start h-auto py-4"
-          >
             <Link
               href={websiteData.personal.linkedin}
               target="_blank"
@@ -60,20 +49,10 @@ const ContactPage = () => {
         </div>
       </PageHeader>
 
-      <p className="mt-6 text-sm text-muted-foreground">
-        You can also email me at [PROFESSIONAL EMAIL]
-      </p>
-
       <div className="mt-4">
         <ContactForm />
       </div>
 
-      <Pager
-        prevHref="/education"
-        nextHref="/stats"
-        prevTitle="Education"
-        nextTitle="Stats"
-      />
     </>
   );
 };

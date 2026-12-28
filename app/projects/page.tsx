@@ -6,7 +6,6 @@ import {
   PageHeaderDescription,
   PageHeaderHeading,
 } from '@/components/page-header';
-import Pager from '@/components/pager';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -40,10 +39,10 @@ export default function ProjectsPage() {
                 <div className="relative aspect-video w-full overflow-hidden bg-muted">
                   <Image
                     src={project.image}
-                    alt={`${project.title} design render`}
+                    alt={`${project.title} preview`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
+                    className="object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
                   />
                 </div>
                 {project.imageCaption && (
@@ -98,12 +97,6 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <Pager
-        prevHref="/about"
-        nextHref="/skills-tools"
-        prevTitle="About"
-        nextTitle="Skills & Tools"
-      />
     </>
   );
 }

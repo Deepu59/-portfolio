@@ -32,6 +32,6 @@ export const siteConfig = {
 export type SiteConfig = typeof siteConfig;
 
 export const META_THEME_COLORS = {
-  light: '#fbf6f3',
-  dark: '#1f1a1c',
+  light: '#f4f9f9',
+  dark: '#121c1d',
 };

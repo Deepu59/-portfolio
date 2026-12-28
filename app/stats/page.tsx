@@ -10,7 +10,6 @@ import { getLoveCountServerAction } from '../actions/getAndSetLoveCountServerAct
 import LoveButtonComponent from './LoveButtonComponent';
 import { getGitHubStatsServerAction } from '../actions/getGitHubStatsServerAction';
 import GitHubGraphs from './GitHubGraphs';
-import Pager from '@/components/pager';
 import { websiteData } from '@/constants/website-data';
 
 const StatCard = ({
@@ -127,7 +126,7 @@ const Stats = async () => {
         </div>
 
         <div className="group relative flex min-h-52 flex-col overflow-hidden rounded-xl border border-border/60 bg-card/50 p-5 shadow-sm backdrop-blur-sm text-card-foreground transition-all duration-300 sm:p-8">
-          <div className="absolute inset-0 transition-opacity duration-500 opacity-0 bg-linear-to-br from-rose-500/5 to-transparent group-hover:opacity-100"></div>
+          <div className="absolute inset-0 transition-opacity duration-500 opacity-0 bg-linear-to-br from-primary/5 to-transparent group-hover:opacity-100"></div>
 
           <div className="relative z-10 space-y-2">
             <h3 className="flex items-center gap-2 text-base font-semibold tracking-tight sm:text-xl">
@@ -141,7 +140,7 @@ const Stats = async () => {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-rose-500/70"
+                className="text-primary/70"
               >
                 <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
               </svg>
@@ -154,7 +153,7 @@ const Stats = async () => {
             {loveCount.success === true ? (
               <>
                 <p
-                  className="py-4 text-4xl font-bold text-rose-500 sm:py-6 sm:text-5xl"
+                  className="py-4 text-4xl font-bold text-primary sm:py-6 sm:text-5xl"
                   id="love-count"
                 >
                   {loveCount.count}
@@ -196,12 +195,6 @@ const Stats = async () => {
         </div>
       </div>
 
-      <Pager
-        prevHref="/contact"
-        nextHref="/"
-        prevTitle="Contact"
-        nextTitle="Home"
-      />
     </>
   );
 };
