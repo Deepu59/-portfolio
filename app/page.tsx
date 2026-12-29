@@ -10,6 +10,7 @@ import { websiteData } from '@/constants/website-data';
 const sections = ['About', 'Experience', 'Projects', 'HackFest', 'Education', 'Contact'];
 
 const hackfestPhotos = [
+  { src: '/hackfest/dipak-speaking.png', width: 895, height: 1120, caption: 'Speaking at the event' },
   { src: '/hackfest/trophy.jpg', width: 1536, height: 506, caption: "Receiving the winner's trophy" },
   { src: '/hackfest/prize.jpg', width: 1536, height: 509, caption: 'Prize and certificate handover' },
   { src: '/hackfest/certificate.jpg', width: 1547, height: 1016, caption: 'Winner certificate, Provincial Phase, Nepalgunj' },
@@ -49,7 +50,7 @@ const HomePage = () => {
       <header className="rise lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-[42%] lg:flex-col lg:justify-between lg:gap-8 lg:self-start lg:overflow-y-auto lg:py-16 no-scrollbar">
         <div>
           <Image
-            src="/dipak.jpg"
+            src="/hackfest/dipak-speaking.png"
             alt={personal.name}
             width={192}
             height={192}
