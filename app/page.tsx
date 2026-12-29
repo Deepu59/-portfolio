@@ -7,7 +7,13 @@ import { SectionNav } from '@/components/section-nav';
 import { projects } from '@/constants/projects';
 import { websiteData } from '@/constants/website-data';
 
-const sections = ['About', 'Experience', 'Projects', 'Education', 'Contact'];
+const sections = ['About', 'Experience', 'Projects', 'HackFest', 'Education', 'Contact'];
+
+const hackfestPhotos = [
+  { src: '/hackfest/trophy.jpg', width: 1536, height: 506, caption: "Receiving the winner's trophy" },
+  { src: '/hackfest/prize.jpg', width: 1536, height: 509, caption: 'Prize and certificate handover' },
+  { src: '/hackfest/certificate.jpg', width: 1547, height: 1016, caption: 'Winner certificate, Provincial Phase, Nepalgunj' },
+];
 
 const row =
   'group relative grid gap-4 rounded-xl border border-transparent p-4 transition-all duration-300 hover:border-border hover:bg-accent/40 hover:shadow-md motion-safe:hover:-translate-y-1 sm:grid-cols-[160px_minmax(0,1fr)]';
@@ -162,6 +168,37 @@ const HomePage = () => {
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.overview}</p>
                   <Chips items={project.technologies} />
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="hackfest" aria-label="HackFest 2026" className="mb-20 scroll-mt-16">
+          <h2 className={heading}>HackFest 2026</h2>
+          <h3 className="font-semibold">Winner, HackFest 2026</h3>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            Team MediMate won the Provincial Phase in Nepalgunj, 24 to 26 December 2026, with the
+            Smart Medicine Reminder Box. Select a picture to see it in full.
+          </p>
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+            {hackfestPhotos.map((photo) => (
+              <li key={photo.src} className="reveal">
+                <a href={photo.src} target="_blank" rel="noreferrer" className="group block">
+                  <figure>
+                    <div className={`${frame} !max-w-none shadow-sm motion-safe:group-hover:-translate-y-1`}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.caption}
+                        fill
+                        sizes="(min-width: 640px) 320px, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-xs text-muted-foreground group-hover:text-primary">
+                      {photo.caption}
+                    </figcaption>
+                  </figure>
+                </a>
               </li>
             ))}
           </ul>
