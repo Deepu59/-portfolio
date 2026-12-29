@@ -11,6 +11,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { noindexMetadata } from '@/config/noindex';
 
 const getProject = (slug: string) => projects.find((project) => project.slug === slug);
 
@@ -27,6 +28,7 @@ export async function generateMetadata({
   return {
     title: `${project.title} | Projects`,
     description: project.overview,
+    ...noindexMetadata,
   };
 }
 

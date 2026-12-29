@@ -11,6 +11,10 @@ import LoveButtonComponent from './LoveButtonComponent';
 import { getGitHubStatsServerAction } from '../actions/getGitHubStatsServerAction';
 import GitHubGraphs from './GitHubGraphs';
 import { websiteData } from '@/constants/website-data';
+import type { Metadata } from 'next';
+import { noindexMetadata } from '@/config/noindex';
+
+export const metadata: Metadata = noindexMetadata;
 
 const StatCard = ({
   title,
