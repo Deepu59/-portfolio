@@ -3,6 +3,10 @@ import {
   PageHeaderDescription,
   PageHeaderHeading,
 } from '@/components/page-header';
+import type { Metadata } from 'next';
+import { noindexMetadata } from '@/config/noindex';
+
+export const metadata: Metadata = noindexMetadata;
 
 const skillCategories = [
   {

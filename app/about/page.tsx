@@ -5,6 +5,10 @@ import {
 } from '@/components/page-header';
 import { websiteData } from '@/constants/website-data';
 import Image from 'next/image';
+import type { Metadata } from 'next';
+import { noindexMetadata } from '@/config/noindex';
+
+export const metadata: Metadata = noindexMetadata;
 
 const AboutPage = () => {
   return (

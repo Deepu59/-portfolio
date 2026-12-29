@@ -8,6 +8,10 @@ import { websiteData } from '@/constants/website-data';
 import { ExternalLink, Mail, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import ContactForm from './ContactForm';
+import type { Metadata } from 'next';
+import { noindexMetadata } from '@/config/noindex';
+
+export const metadata: Metadata = noindexMetadata;
 
 const ContactPage = () => {
   return (

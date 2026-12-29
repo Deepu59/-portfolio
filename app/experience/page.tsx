@@ -6,6 +6,10 @@ import {
 } from '@/components/page-header';
 import TimelineViewer from '@/components/timeline-viewer';
 import { experiences } from '@/constants/experience';
+import type { Metadata } from 'next';
+import { noindexMetadata } from '@/config/noindex';
+
+export const metadata: Metadata = noindexMetadata;
 
 const ExperiencePage = () => {
   return (

@@ -17,6 +17,10 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { projects } from '@/constants/projects';
+import type { Metadata } from 'next';
+import { noindexMetadata } from '@/config/noindex';
+
+export const metadata: Metadata = noindexMetadata;
 
 export default function ProjectsPage() {
   return (
